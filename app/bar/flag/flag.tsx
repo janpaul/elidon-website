@@ -34,8 +34,6 @@ type Props = {
   language: Language;
 };
 
-console.log({ nl });
-
 export const Flag = ({ language }: Props) => (
   // eslint-disable-next-line @next/next/no-img-element
   <img src={flagsMap[language].src} alt={language} className="w-6 h-6" />
