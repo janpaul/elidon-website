@@ -1,5 +1,5 @@
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { BotOff } from "lucide-react";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { BotOff } from 'lucide-react'
 
 const NotFound = () => (
   <main className="min-h-screen flex flex-col items-center justify-center">
@@ -18,6 +18,6 @@ const NotFound = () => (
       </EmptyContent>
     </Empty>
   </main>
-);
+)
 
-export default NotFound;
+export default NotFound

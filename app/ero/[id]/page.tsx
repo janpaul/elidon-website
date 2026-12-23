@@ -1,13 +1,13 @@
-import NextLink from "next/link";
-import { getEroticImageIds, getImageUrl } from "@/app/ero/helpers";
-import { revalidate } from "@/app/ero/page";
-import { Controls } from "@/app/ero/[id]/controls";
+import NextLink from 'next/link'
+import { getEroticImageIds, getImageUrl } from '@/app/ero/helpers'
+import { revalidate } from '@/app/ero/page'
+import { Controls } from '@/app/ero/[id]/controls'
 
 const EroImagePage = async ({ params }: { params: Promise<{ id: string }> }) => {
-  const { id } = await params;
-  const images = await getEroticImageIds(revalidate);
+  const { id } = await params
+  const images = await getEroticImageIds(revalidate)
 
-  return images.find((image) => image === id) ? (
+  return images.find(image => image === id) ? (
     <div className="w-screen h-screen">
       <Controls id={id} />
       <video
@@ -24,7 +24,7 @@ const EroImagePage = async ({ params }: { params: Promise<{ id: string }> }) => 
       <h1 className="text-3xl">Image not found</h1>
       <NextLink href="/ero">Go away</NextLink>.
     </div>
-  );
-};
+  )
+}
 
-export default EroImagePage;
+export default EroImagePage

@@ -1,13 +1,13 @@
-import Markdown, { type Components } from "react-markdown";
-import NextLink from "next/link";
-import { ExternalLink } from "./external-link";
-import { linkClass } from "@/lib/utils";
+import Markdown, { type Components } from 'react-markdown'
+import NextLink from 'next/link'
+import { ExternalLink } from './external-link'
+import { linkClass } from '@/lib/utils'
 
 type Props = {
-  children: string;
-};
+  children: string
+}
 
-const isInternal = (href: string) => href.startsWith("/") && !href.startsWith("//");
+const isInternal = (href: string) => href.startsWith('/') && !href.startsWith('//')
 
 const components: Components = {
   h1: ({ node: _, ...p }) => <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl" {...p} />,
@@ -29,7 +29,7 @@ const components: Components = {
   ),
   th: ({ node: _, ...p }) => <th className="border px-4 py-2 text-left font-semibold" {...p} />,
   td: ({ node: _, ...p }) => <td className="border px-4 py-2" {...p} />,
-  a: ({ href = "", children, node: _, ...props }) =>
+  a: ({ href = '', children, node: _, ...props }) =>
     isInternal(href) ? (
       <NextLink {...props} href={href} className={linkClass}>
         {children}
@@ -39,6 +39,6 @@ const components: Components = {
         {children}
       </ExternalLink>
     ),
-};
+}
 
-export const MyMarkdown = ({ children }: Props) => <Markdown components={components}>{children}</Markdown>;
+export const MyMarkdown = ({ children }: Props) => <Markdown components={components}>{children}</Markdown>

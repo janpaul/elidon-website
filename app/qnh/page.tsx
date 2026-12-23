@@ -1,5 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
-import { QnhCalc } from "./qnh-calc";
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import { QnhCalc } from './qnh-calc'
 
 const QnhPage = () => (
   <div className="flex flex-col gap-4 lg:gap-8">
@@ -12,6 +12,6 @@ const QnhPage = () => (
       </CardContent>
     </Card>
   </div>
-);
+)
 
-export default QnhPage;
+export default QnhPage

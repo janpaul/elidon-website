@@ -1,66 +1,66 @@
-"use client";
-import { useRef, useState, useEffect, type ChangeEvent } from "react";
-import { Play, Pause } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { MixType } from "@/app/dj/types";
+'use client'
+import { useRef, useState, useEffect, type ChangeEvent } from 'react'
+import { Play, Pause } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import type { MixType } from '@/app/dj/types'
 
-type Props = { mix: MixType };
+type Props = { mix: MixType }
 
-const vercelBlob = process.env.NEXT_PUBLIC_BLOB_PREFIX;
+const vercelBlob = process.env.NEXT_PUBLIC_BLOB_PREFIX
 
 export const Mix = ({ mix: { file, duration: initialDuration } }: Props) => {
-  const mixUri = `${vercelBlob}/mixes/${file}.m4a`;
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [progress, setProgress] = useState<number>(0);
-  const [duration, setDuration] = useState<number>(initialDuration);
-  const loadedRef = useRef(false);
+  const mixUri = `${vercelBlob}/mixes/${file}.m4a`
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [isPlaying, setIsPlaying] = useState<boolean>(false)
+  const [progress, setProgress] = useState<number>(0)
+  const [duration, setDuration] = useState<number>(initialDuration)
+  const loadedRef = useRef(false)
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const updateProgress = () => setProgress(audio.currentTime);
-    const setAudioDuration = () => setDuration(audio.duration);
+    const audio = audioRef.current
+    if (!audio) return
+    const updateProgress = () => setProgress(audio.currentTime)
+    const setAudioDuration = () => setDuration(audio.duration)
 
-    audio.addEventListener("timeupdate", updateProgress);
-    audio.addEventListener("loadedmetadata", setAudioDuration);
+    audio.addEventListener('timeupdate', updateProgress)
+    audio.addEventListener('loadedmetadata', setAudioDuration)
     return () => {
-      audio.removeEventListener("timeupdate", updateProgress);
-      audio.removeEventListener("loadedmetadata", setAudioDuration);
-    };
-  }, []);
+      audio.removeEventListener('timeupdate', updateProgress)
+      audio.removeEventListener('loadedmetadata', setAudioDuration)
+    }
+  }, [])
 
   const togglePlay = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const audio = audioRef.current
+    if (!audio) return
 
     if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-      return;
+      audio.pause()
+      setIsPlaying(false)
+      return
     }
 
     if (!loadedRef.current) {
-      audio.src = mixUri; // pas nu wordt er iets opgehaald
-      loadedRef.current = true;
+      audio.src = mixUri // pas nu wordt er iets opgehaald
+      loadedRef.current = true
     }
 
-    await audio.play();
-    setIsPlaying(true);
-  };
+    await audio.play()
+    setIsPlaying(true)
+  }
 
   const handleSeek = (e: ChangeEvent<HTMLInputElement>) => {
-    if (!audioRef.current) return;
-    audioRef.current.currentTime = Number(e.target.value);
-    setProgress(Number(e.target.value));
-  };
+    if (!audioRef.current) return
+    audioRef.current.currentTime = Number(e.target.value)
+    setProgress(Number(e.target.value))
+  }
 
   const secondsToHoursMinutesSeconds = (seconds: number) => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const remainingSeconds = Math.floor(seconds % 60);
-    return `${hours > 0 ? hours + "h " : ""}${minutes}m ${remainingSeconds}s`;
-  };
+    const hours = Math.floor(seconds / 3600)
+    const minutes = Math.floor((seconds % 3600) / 60)
+    const remainingSeconds = Math.floor(seconds % 60)
+    return `${hours > 0 ? hours + 'h ' : ''}${minutes}m ${remainingSeconds}s`
+  }
 
   return (
     <>
@@ -89,5 +89,5 @@ export const Mix = ({ mix: { file, duration: initialDuration } }: Props) => {
         </div>
       </div>
     </>
-  );
-};
+  )
+}

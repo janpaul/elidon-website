@@ -1,6 +1,6 @@
-"use client";
+'use client'
 
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation'
 import {
   PauseCircleIcon,
   ClipboardCopyIcon,
@@ -9,22 +9,22 @@ import {
   PlayCircleIcon,
   ImagesIcon,
   ImageIcon,
-} from "lucide-react";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { Button } from "@/components/ui/button";
-import { useClipboard } from "@/hooks";
-import { getUriBase } from "@/lib/utils";
+} from 'lucide-react'
+import { ButtonGroup } from '@/components/ui/button-group'
+import { Button } from '@/components/ui/button'
+import { useClipboard } from '@/hooks'
+import { getUriBase } from '@/lib/utils'
 
 type Props = {
-  onHandleNextAction: (delta?: number) => void;
-  paused: boolean;
-  setPausedAction: (paused: boolean) => void;
-  id: string;
-};
+  onHandleNextAction: (delta?: number) => void
+  paused: boolean
+  setPausedAction: (paused: boolean) => void
+  id: string
+}
 
 export const SlideshowControls = ({ onHandleNextAction, paused, setPausedAction, id }: Props) => {
-  const [hasClipboard, copyToClipboard] = useClipboard();
-  const { push } = useRouter();
+  const [hasClipboard, copyToClipboard] = useClipboard()
+  const { push } = useRouter()
 
   return (
     <ButtonGroup className="">
@@ -40,7 +40,7 @@ export const SlideshowControls = ({ onHandleNextAction, paused, setPausedAction,
       <Button size="icon" onClick={() => setPausedAction(!paused)}>
         {paused ? <PlayCircleIcon className="w-4 h-4" /> : <PauseCircleIcon className="w-4 h-4" />}
       </Button>
-      <Button onClick={() => push("/ero/gallery")} size="icon">
+      <Button onClick={() => push('/ero/gallery')} size="icon">
         <ImagesIcon className="w-4 h-4" />
       </Button>
       {hasClipboard && (
@@ -49,5 +49,5 @@ export const SlideshowControls = ({ onHandleNextAction, paused, setPausedAction,
         </Button>
       )}
     </ButtonGroup>
-  );
-};
+  )
+}

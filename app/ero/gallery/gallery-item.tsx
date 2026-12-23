@@ -1,13 +1,13 @@
-"use client";
+'use client'
 
-import NextLink from "next/link";
-import { getImageThumbnailUrl } from "@/app/ero/helpers";
+import NextLink from 'next/link'
+import { getImageThumbnailUrl } from '@/app/ero/helpers'
 
 type Props = {
-  imageId: string;
-  index: number;
-  total: number;
-};
+  imageId: string
+  index: number
+  total: number
+}
 
 export const GalleryItem = ({ imageId, index, total }: Props) => {
   return (
@@ -20,5 +20,5 @@ export const GalleryItem = ({ imageId, index, total }: Props) => {
         title={`image ${index + 1} of ${total}`}
       />
     </NextLink>
-  );
-};
+  )
+}

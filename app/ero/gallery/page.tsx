@@ -1,11 +1,11 @@
-import { getEroticImageIds } from "@/app/ero/helpers";
-import { GalleryItem } from "@/app/ero/gallery/gallery-item";
-import { Controls } from "@/app/ero/gallery/controls";
-export const revalidate = 43_200;
+import { getEroticImageIds } from '@/app/ero/helpers'
+import { GalleryItem } from '@/app/ero/gallery/gallery-item'
+import { Controls } from '@/app/ero/gallery/controls'
+export const revalidate = 43_200
 
 const EroGalleryPage = async () => {
-  const images = await getEroticImageIds(revalidate);
-  const sortedImages = images.sort((a, b) => a.localeCompare(b));
+  const images = await getEroticImageIds(revalidate)
+  const sortedImages = images.sort((a, b) => a.localeCompare(b))
 
   return (
     <>
@@ -16,7 +16,7 @@ const EroGalleryPage = async () => {
         ))}
       </div>
     </>
-  );
-};
+  )
+}
 
-export default EroGalleryPage;
+export default EroGalleryPage

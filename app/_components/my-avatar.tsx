@@ -1,19 +1,19 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { cn } from '@/lib/utils'
 
-import jp from "@/app/media/jp.jpg";
+import jp from '@/app/media/jp.jpg'
 
 const amISleeping = () => {
   const hour =
     parseInt(
-      new Intl.DateTimeFormat("nl-NL", {
-        timeZone: "Europe/Amsterdam",
-        hour: "numeric",
+      new Intl.DateTimeFormat('nl-NL', {
+        timeZone: 'Europe/Amsterdam',
+        hour: 'numeric',
         hour12: false,
-      }).format(new Date()),
-    ) % 24; // edge case: in some versions midnight == 24, so we mod it to 0-23
-  return hour >= 23 || hour < 7;
-};
+      }).format(new Date())
+    ) % 24 // edge case: in some versions midnight == 24, so we mod it to 0-23
+  return hour >= 23 || hour < 7
+}
 
 export const MyAvatar = () => (
   <>
@@ -23,10 +23,10 @@ export const MyAvatar = () => (
     </Avatar>
     <span
       className={cn(
-        "absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full ring-2 ring-background",
-        amISleeping() ? "bg-red-500" : "bg-green-500",
+        'absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full ring-2 ring-background',
+        amISleeping() ? 'bg-red-500' : 'bg-green-500'
       )}
     />
     {amISleeping() && <span className="absolute bottom-4 right-2 text-xs leading-none text-muted-foreground">💤</span>}
   </>
-);
+)

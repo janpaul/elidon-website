@@ -1,11 +1,11 @@
-import jokes from "@/app/_components/data/jokes.json";
-import { revalidate } from "@/app/page";
-import { SingleJoke } from "@/app/_components/single-joke";
+import jokes from '@/app/_components/data/jokes.json'
+import { revalidate } from '@/app/page'
+import { SingleJoke } from '@/app/_components/single-joke'
 
-const getJoke = (): string[] | string => jokes[Math.floor(Date.now() / (revalidate * 1000)) % jokes.length];
+const getJoke = (): string[] | string => jokes[Math.floor(Date.now() / (revalidate * 1000)) % jokes.length]
 
 export const Joke = () => {
-  const joke = getJoke();
+  const joke = getJoke()
   return (
     <>
       <p className="text-muted-foreground text-sm">joke of the day</p>
@@ -13,5 +13,5 @@ export const Joke = () => {
         <SingleJoke joke={joke} />
       </div>
     </>
-  );
-};
+  )
+}

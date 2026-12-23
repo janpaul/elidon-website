@@ -1,9 +1,9 @@
-import { Mix } from "@/app/dj/_components";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
-import { Joke, Socials, MyAvatar } from "@/app/_components";
-import { mixes } from "@/app/dj/mixes";
+import { Mix } from '@/app/dj/_components'
+import { Card, CardContent, CardTitle } from '@/components/ui/card'
+import { Joke, Socials, MyAvatar } from '@/app/_components'
+import { mixes } from '@/app/dj/mixes'
 
-export const revalidate = 300;
+export const revalidate = 300
 
 const DJPage = () => (
   <div className="flex flex-col gap-2 md:gap-3 lg:gap-4">
@@ -14,7 +14,7 @@ const DJPage = () => (
     <div>
       <Socials />
     </div>
-    {mixes.reverse().map((mix) => (
+    {mixes.reverse().map(mix => (
       <Card key={mix.file}>
         <CardContent>
           <CardTitle>
@@ -28,6 +28,6 @@ const DJPage = () => (
       <Joke />
     </div>
   </div>
-);
+)
 
-export default DJPage;
+export default DJPage

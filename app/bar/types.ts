@@ -1,3 +1,3 @@
-import { languages } from "@/app/bar/utils";
+import { languages } from '@/app/bar/utils'
 
-export type Language = (typeof languages)[number];
+export type Language = (typeof languages)[number]

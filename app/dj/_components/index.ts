@@ -1,1 +1,1 @@
-export { Mix } from "@/app/dj/_components/mix";
+export { Mix } from '@/app/dj/_components/mix'

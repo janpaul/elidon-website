@@ -1,8 +1,8 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Joke, Socials, MyAvatar, MyMarkdown } from "@/app/_components";
+import { Card, CardContent } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { Joke, Socials, MyAvatar, MyMarkdown } from '@/app/_components'
 
-export const revalidate = 300;
+export const revalidate = 300
 
 const HomePage = () => (
   <div className="min-h-screen flex flex-col items-start md:items-center justify-start md:justify-center">
@@ -50,6 +50,6 @@ beer is cold.
       </div>
     </div>
   </div>
-);
+)
 
-export default HomePage;
+export default HomePage

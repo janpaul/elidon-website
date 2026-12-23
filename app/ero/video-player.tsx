@@ -1,75 +1,75 @@
-"use client";
+'use client'
 
-import { useEffect, useRef, useState } from "react";
-import { Progress } from "@/components/ui/progress";
-import { getImageUrl } from "@/app/ero/helpers";
+import { useEffect, useRef, useState } from 'react'
+import { Progress } from '@/components/ui/progress'
+import { getImageUrl } from '@/app/ero/helpers'
 
 type Props = {
-  id: string;
-  minDurationMs: number;
-  isPaused: boolean;
-  handleNextAction: () => void;
-};
+  id: string
+  minDurationMs: number
+  isPaused: boolean
+  handleNextAction: () => void
+}
 
 export const VideoPlayer = ({ id, minDurationMs, isPaused, handleNextAction }: Props) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const minReached = useRef<boolean>(false);
-  const [durationMs, setDurationMs] = useState<number | null>(null);
-  const [currentMs, setCurrentMs] = useState<number>(0);
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const minReached = useRef<boolean>(false)
+  const [durationMs, setDurationMs] = useState<number | null>(null)
+  const [currentMs, setCurrentMs] = useState<number>(0)
 
-  const progressPercent = durationMs ? Math.round((currentMs / durationMs) * 100) : 0;
+  const progressPercent = durationMs ? Math.round((currentMs / durationMs) * 100) : 0
 
   useEffect(() => {
-    minReached.current = false;
+    minReached.current = false
     const t = setTimeout(() => {
-      minReached.current = true;
-    }, minDurationMs);
-    return () => clearTimeout(t);
-  }, [id, minDurationMs]);
+      minReached.current = true
+    }, minDurationMs)
+    return () => clearTimeout(t)
+  }, [id, minDurationMs])
 
   // Effect to handle video metadata
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const video = videoRef.current
+    if (!video) return
 
     const handleMetadataAvailable = (video: HTMLVideoElement) => {
-      setDurationMs(video.duration * 1_000);
-    };
-    document.title = `Image - ${id}`;
+      setDurationMs(video.duration * 1_000)
+    }
+    document.title = `Image - ${id}`
 
     if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-      handleMetadataAvailable(video);
+      handleMetadataAvailable(video)
     } else {
-      video.addEventListener("loadedmetadata", () => handleMetadataAvailable(video), {
+      video.addEventListener('loadedmetadata', () => handleMetadataAvailable(video), {
         once: true,
-      });
+      })
     }
-  }, [videoRef, id]);
+  }, [videoRef, id])
 
   const rewind = async () => {
-    const video = videoRef.current;
-    if (!video) return;
+    const video = videoRef.current
+    if (!video) return
 
-    video.currentTime = 0;
-    video.play().catch((err) => {
-      console.error({ err });
-    });
-  };
+    video.currentTime = 0
+    video.play().catch(err => {
+      console.error({ err })
+    })
+  }
 
   const handleOnEnded = async () => {
     if (isPaused) {
-      await rewind();
-      return;
+      await rewind()
+      return
     } else {
       if (minReached.current) {
-        handleNextAction();
+        handleNextAction()
       } else {
         if (durationMs && durationMs < minDurationMs) {
-          await rewind();
+          await rewind()
         }
       }
     }
-  };
+  }
 
   return (
     <div className="w-screen h-screen">
@@ -83,10 +83,10 @@ export const VideoPlayer = ({ id, minDurationMs, isPaused, handleNextAction }: P
         preload="metadata"
         className="w-screen h-screen object-contain grayscale-100"
         onEnded={handleOnEnded}
-        onTimeUpdate={(event) => {
-          setCurrentMs(Math.round(event.currentTarget.currentTime * 1_000));
+        onTimeUpdate={event => {
+          setCurrentMs(Math.round(event.currentTarget.currentTime * 1_000))
         }}
       />
     </div>
-  );
-};
+  )
+}
