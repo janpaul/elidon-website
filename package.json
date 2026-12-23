@@ -2,9 +2,6 @@
   "name": "elidon-website",
   "version": "0.1.0",
   "private": true,
-  "devEngines": {
-    "packageManager": { "name": "pnpm", "onFail": "error" }
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -42,5 +39,11 @@
     "oxlint": "1.99.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
   }
 }

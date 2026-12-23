@@ -1,4 +1,5 @@
-export const CDN_BASE = "https://5w8kzwvunlkb6fmm.public.blob.vercel-storage.com";
+export const CDN_BASE =
+  "https://5w8kzwvunlkb6fmm.public.blob.vercel-storage.com";
 export const EROTIGIF_BASE = "erotigif";
 const IMAGES_URL = `${CDN_BASE}/${EROTIGIF_BASE}/erotigif.json`;
 
@@ -11,6 +12,7 @@ export const getEroticImageIds = async (
   return body.map((id) => id.replace(/\.mp4$/, ""));
 };
 
-export const getImageUrl = (id: string) => `${CDN_BASE}/${EROTIGIF_BASE}/${id}.mp4`;
+export const getImageUrl = (id: string) =>
+  `${CDN_BASE}/${EROTIGIF_BASE}/${id}.mp4`;
 export const getImageThumbnailUrl = (id: string) =>
   `${CDN_BASE}/${EROTIGIF_BASE}/thumbs/${id}.jpg`;
