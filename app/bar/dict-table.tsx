@@ -9,8 +9,6 @@ type Props = {
   language: Language;
 };
 
-console.log({ words: dictionary.map((entry) => entry.nl) });
-
 export const DictionaryTable = ({ language }: Props) => {
   const languages: Language[] = [language];
 
