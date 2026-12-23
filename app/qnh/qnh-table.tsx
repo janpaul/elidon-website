@@ -1,12 +1,4 @@
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { STD, mbarToInHg } from "./helpers";
 
 type Props = {
@@ -32,10 +24,7 @@ export const QnhTable = ({ min, max }: Props) => {
         {rows.map((mbar) => {
           const isStd = mbar === STD;
           return (
-            <TableRow
-              key={mbar}
-              className={isStd ? "font-semibold bg-muted" : undefined}
-            >
+            <TableRow key={mbar} className={isStd ? "font-semibold bg-muted" : undefined}>
               <TableCell>{isStd ? `${STD} (STD)` : mbar}</TableCell>
               <TableCell>{mbarToInHg(mbar).toFixed(2)}</TableCell>
             </TableRow>

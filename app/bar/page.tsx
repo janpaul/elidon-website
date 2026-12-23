@@ -1,12 +1,6 @@
 "use client";
 import { useState } from "react";
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableRow,
-  TableCell,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableRow, TableCell } from "@/components/ui/table";
 import { DictionaryTable } from "@/app/bar/dict-table";
 import type { Language } from "@/app/bar/types";
 import { languageName, languages } from "@/app/bar/utils";
@@ -17,8 +11,7 @@ import { CountingTable } from "@/app/bar/counting-table";
 const defaultLanguage: Language = "fr";
 
 const BarPage = () => {
-  const [selectedLanguage, setSelectedLanguage] =
-    useState<Language>(defaultLanguage);
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(defaultLanguage);
 
   return (
     <>

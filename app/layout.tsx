@@ -27,18 +27,9 @@ type Props = Readonly<{
 }>;
 
 const RootLayout = ({ children }: Props) => (
-  <html
-    lang="en"
-    className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    suppressHydrationWarning
-  >
+  <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
     <body className="min-h-full flex flex-col m-2">
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="system"
-        enableSystem
-        disableTransitionOnChange
-      >
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <TooltipProvider>
           <main>{children}</main>
         </TooltipProvider>

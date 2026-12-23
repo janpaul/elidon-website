@@ -22,12 +22,7 @@ type Props = {
   id: string;
 };
 
-export const SlideshowControls = ({
-  onHandleNextAction,
-  paused,
-  setPausedAction,
-  id,
-}: Props) => {
+export const SlideshowControls = ({ onHandleNextAction, paused, setPausedAction, id }: Props) => {
   const [hasClipboard, copyToClipboard] = useClipboard();
   const { push } = useRouter();
 
@@ -43,20 +38,13 @@ export const SlideshowControls = ({
         <ImageIcon className="w-4 h-4" />
       </Button>
       <Button size="icon" onClick={() => setPausedAction(!paused)}>
-        {paused ? (
-          <PlayCircleIcon className="w-4 h-4" />
-        ) : (
-          <PauseCircleIcon className="w-4 h-4" />
-        )}
+        {paused ? <PlayCircleIcon className="w-4 h-4" /> : <PauseCircleIcon className="w-4 h-4" />}
       </Button>
       <Button onClick={() => push("/ero/gallery")} size="icon">
         <ImagesIcon className="w-4 h-4" />
       </Button>
       {hasClipboard && (
-        <Button
-          size="icon"
-          onClick={() => copyToClipboard(`${getUriBase()}/ero/${id}`)}
-        >
+        <Button size="icon" onClick={() => copyToClipboard(`${getUriBase()}/ero/${id}`)}>
           <ClipboardCopyIcon className="w-4 h-4" />
         </Button>
       )}

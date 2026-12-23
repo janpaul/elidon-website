@@ -2,11 +2,7 @@ import { useEffect, useEffectEvent, type RefObject } from "react";
 
 type SwipeHandlers = { onLeft?: () => void; onRight?: () => void };
 
-export function useSwipe<T extends HTMLElement>(
-  ref: RefObject<T | null>,
-  handlers: SwipeHandlers,
-  threshold = 50,
-) {
+export function useSwipe<T extends HTMLElement>(ref: RefObject<T | null>, handlers: SwipeHandlers, threshold = 50) {
   const onSwipe = useEffectEvent((dir: "left" | "right") => {
     if (dir === "left") handlers.onLeft?.();
     else handlers.onRight?.();

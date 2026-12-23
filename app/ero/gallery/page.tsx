@@ -12,12 +12,7 @@ const EroGalleryPage = async () => {
       <Controls />
       <div className="flex flex-row flex-wrap gap-0.5">
         {sortedImages.map((imageId, index) => (
-          <GalleryItem
-            key={imageId}
-            imageId={imageId}
-            index={index}
-            total={sortedImages.length}
-          />
+          <GalleryItem key={imageId} imageId={imageId} index={index} total={sortedImages.length} />
         ))}
       </div>
     </>

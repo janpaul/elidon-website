@@ -1,10 +1,5 @@
 import { Button } from "@/components/ui/button";
-import {
-  socials,
-  socialIconsMap,
-  type Social,
-  type SocialName,
-} from "@/app/_components/data/socials";
+import { socials, socialIconsMap, type Social, type SocialName } from "@/app/_components/data/socials";
 
 const Social = ({ name, url, icon, title = name }: Social) => {
   const Icon = socialIconsMap[icon as SocialName];
@@ -17,8 +12,7 @@ const Social = ({ name, url, icon, title = name }: Social) => {
   );
 };
 
-export const getSocialByName = (name: SocialName) =>
-  socials.find((social) => social.name === name);
+export const getSocialByName = (name: SocialName) => socials.find((social) => social.name === name);
 
 export const Socials = () => (
   <>
@@ -28,8 +22,6 @@ export const Socials = () => (
       ))}
     </div>
 
-    <p className="text-sm text-muted-foreground">
-      No calls. No forms. Just slide into my DMs.
-    </p>
+    <p className="text-sm text-muted-foreground">No calls. No forms. Just slide into my DMs.</p>
   </>
 );

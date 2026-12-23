@@ -1,11 +1,4 @@
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { BotOff } from "lucide-react";
 
 const NotFound = () => (
@@ -17,8 +10,7 @@ const NotFound = () => (
         </EmptyMedia>
         <EmptyTitle>Page Not Found</EmptyTitle>
         <EmptyDescription>
-          This page doesn&apos;t exist. Or maybe it never did. Either way, not
-          my problem.
+          This page doesn&apos;t exist. Or maybe it never did. Either way, not my problem.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>

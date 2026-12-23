@@ -21,11 +21,7 @@ export const DictionaryTable = ({ language }: Props) => {
               <div className="text-xs text-muted-foreground">{entry.nl}</div>
               <div className="text-inherit flex flex-row gap-2">
                 <div>{entry[lang]}</div>
-                <Button
-                  variant="secondary"
-                  onClick={() => speak(entry[lang], lang)}
-                  size="icon-lg"
-                >
+                <Button variant="secondary" onClick={() => speak(entry[lang], lang)} size="icon-lg">
                   <SpeechIcon size={16} />
                 </Button>
               </div>

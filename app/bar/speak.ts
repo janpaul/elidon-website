@@ -18,10 +18,7 @@ const speechLang: Record<Language, string> = {
 
 const stripEmoji = (text: string) =>
   text
-    .replace(
-      /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\p{Emoji_Modifier}]/gu,
-      "",
-    )
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\p{Emoji_Modifier}]/gu, "")
     .replace(/\s+/g, " ")
     .trim();
 

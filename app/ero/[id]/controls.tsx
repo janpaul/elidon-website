@@ -24,10 +24,7 @@ export const Controls = ({ id }: Props) => {
         <ShuffleIcon className="w-4 h-4" />
       </Button>
       {hasClipboard && (
-        <Button
-          size="icon"
-          onClick={() => copyToClipboard(`${getUriBase()}/ero/${id}`)}
-        >
+        <Button size="icon" onClick={() => copyToClipboard(`${getUriBase()}/ero/${id}`)}>
           <ClipboardCopyIcon className="w-4 h-4" />
         </Button>
       )}

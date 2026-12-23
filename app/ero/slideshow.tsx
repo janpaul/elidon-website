@@ -32,9 +32,7 @@ export const Slideshow = ({ images }: Props) => {
 
   const onHandleNext = useCallback(
     (delta: number = 1) => {
-      setCursor(
-        (prevCursor) => (prevCursor + delta + order.length) % order.length,
-      );
+      setCursor((prevCursor) => (prevCursor + delta + order.length) % order.length);
     },
     [order.length],
   );
@@ -86,21 +84,13 @@ export const Slideshow = ({ images }: Props) => {
         setPausedAction={setPaused}
         id={selectedVideoId}
       />
-      <div
-        ref={stageRef}
-        className="relative  bg-black touch-pan-y select-none w-full h-full"
-      >
+      <div ref={stageRef} className="relative  bg-black touch-pan-y select-none w-full h-full">
         {paused && (
           <div className="fixed top-3/6 left-3/6 z-10">
             <PauseCircleIcon className="w-12 h-12 text-white" />
           </div>
         )}
-        <VideoPlayer
-          id={selectedVideoId}
-          minDurationMs={interval}
-          isPaused={paused}
-          handleNextAction={onHandleNext}
-        />
+        <VideoPlayer id={selectedVideoId} minDurationMs={interval} isPaused={paused} handleNextAction={onHandleNext} />
       </div>
     </>
   );

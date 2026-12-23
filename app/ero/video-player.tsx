@@ -11,20 +11,13 @@ type Props = {
   handleNextAction: () => void;
 };
 
-export const VideoPlayer = ({
-  id,
-  minDurationMs,
-  isPaused,
-  handleNextAction,
-}: Props) => {
+export const VideoPlayer = ({ id, minDurationMs, isPaused, handleNextAction }: Props) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const minReached = useRef<boolean>(false);
   const [durationMs, setDurationMs] = useState<number | null>(null);
   const [currentMs, setCurrentMs] = useState<number>(0);
 
-  const progressPercent = durationMs
-    ? Math.round((currentMs / durationMs) * 100)
-    : 0;
+  const progressPercent = durationMs ? Math.round((currentMs / durationMs) * 100) : 0;
 
   useEffect(() => {
     minReached.current = false;
@@ -47,13 +40,9 @@ export const VideoPlayer = ({
     if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
       handleMetadataAvailable(video);
     } else {
-      video.addEventListener(
-        "loadedmetadata",
-        () => handleMetadataAvailable(video),
-        {
-          once: true,
-        },
-      );
+      video.addEventListener("loadedmetadata", () => handleMetadataAvailable(video), {
+        once: true,
+      });
     }
   }, [videoRef, id]);
 
@@ -84,9 +73,7 @@ export const VideoPlayer = ({
 
   return (
     <div className="w-screen h-screen">
-      {durationMs && (
-        <Progress value={progressPercent} max={100} className="mb-1" />
-      )}
+      {durationMs && <Progress value={progressPercent} max={100} className="mb-1" />}
       <video
         ref={videoRef}
         src={getImageUrl(id)}

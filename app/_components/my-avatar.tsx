@@ -27,10 +27,6 @@ export const MyAvatar = () => (
         amISleeping() ? "bg-red-500" : "bg-green-500",
       )}
     />
-    {amISleeping() && (
-      <span className="absolute bottom-4 right-2 text-xs leading-none text-muted-foreground">
-        💤
-      </span>
-    )}
+    {amISleeping() && <span className="absolute bottom-4 right-2 text-xs leading-none text-muted-foreground">💤</span>}
   </>
 );

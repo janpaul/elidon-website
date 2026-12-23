@@ -17,14 +17,10 @@ const clipBoardNotSupportedMsg = `clipboard not supported`;
 export const useClipboard = (): ReturnProps => {
   const hasClipboard = !!navigator?.clipboard;
   const copyToClipboard = async (text: string) =>
-    hasClipboard
-      ? navigator.clipboard.writeText(text)
-      : Promise.reject(clipBoardNotSupportedMsg);
+    hasClipboard ? navigator.clipboard.writeText(text) : Promise.reject(clipBoardNotSupportedMsg);
 
   const pasteFromClipboard = async (): Promise<string> =>
-    hasClipboard
-      ? navigator.clipboard.readText()
-      : Promise.reject(clipBoardNotSupportedMsg);
+    hasClipboard ? navigator.clipboard.readText() : Promise.reject(clipBoardNotSupportedMsg);
 
   return [hasClipboard, copyToClipboard, pasteFromClipboard];
 };

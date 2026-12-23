@@ -23,11 +23,7 @@ export const QnhCalc = () => {
           min={minMbar}
           max={maxMbar}
         />
-        <Button
-          onClick={() => setQnh(String(STD))}
-          size="icon"
-          variant="secondary"
-        >
+        <Button onClick={() => setQnh(String(STD))} size="icon" variant="secondary">
           <RotateCcw className="w-4 h-4" />
         </Button>
       </div>

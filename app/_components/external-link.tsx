@@ -6,12 +6,7 @@ type Props = PropsWithChildren<{
 }>;
 
 export const ExternalLink = ({ href, children }: Props) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={linkClass}
-  >
+  <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
     {children}
   </a>
 );

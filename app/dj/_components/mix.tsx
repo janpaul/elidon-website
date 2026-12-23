@@ -84,8 +84,7 @@ export const Mix = ({ mix: { file, duration: initialDuration } }: Props) => {
             className="w-full accent-orange-500"
           />
           <span className="text-xs tabular-nums grow-0 shrink-0">
-            {secondsToHoursMinutesSeconds(progress)} /{" "}
-            {secondsToHoursMinutesSeconds(duration)}
+            {secondsToHoursMinutesSeconds(progress)} / {secondsToHoursMinutesSeconds(duration)}
           </span>
         </div>
       </div>

@@ -3,11 +3,7 @@ import { getEroticImageIds, getImageUrl } from "@/app/ero/helpers";
 import { revalidate } from "@/app/ero/page";
 import { Controls } from "@/app/ero/[id]/controls";
 
-const EroImagePage = async ({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) => {
+const EroImagePage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   const images = await getEroticImageIds(revalidate);
 
