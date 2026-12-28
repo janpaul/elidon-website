@@ -1,0 +1,112 @@
+/* Engine Navigation: the app's pages on elidon.net (marketing, support,
+   privacy). Plain HTML and this one file, served from public/engine/. */
+
+:root {
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #1d1f22;
+  --muted: #5f6368;
+  --line: #e4ded4;
+  --accent: #c0392b;
+  --fast: #2f5d8a;
+  --relaxed: #3f8f7a;
+  --touring: #d9822b;
+  --twisty: #c0392b;
+  --adventure: #8a6a3c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --card: #1e2125;
+    --text: #eceae6;
+    --muted: #a3a7ad;
+    --line: #2c3035;
+    --accent: #e0644f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+
+a { color: var(--accent); }
+
+header.app {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 12px 0 28px;
+}
+header.app img { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.15); }
+header.app h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; }
+header.app p { margin: 4px 0 0; color: var(--muted); font-size: 19px; }
+
+/* the four (five) riding styles, as on the route cards */
+.styles { display: flex; gap: 6px; margin: 18px 0 6px; }
+.styles span { height: 6px; flex: 1; border-radius: 3px; }
+
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.lead { font-size: 20px; }
+
+.shots {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 8px 2px 18px;
+  margin: 24px 0 8px;
+  scroll-snap-type: x mandatory;
+}
+.shots img {
+  height: 480px;
+  border-radius: 22px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
+  scroll-snap-align: start;
+}
+
+section { margin-top: 36px; }
+h2 {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+h3 { font-size: 18px; margin: 22px 0 4px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 22px;
+}
+.card ul { padding-left: 20px; }
+.card li { margin: 6px 0; }
+
+footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--muted); }
+footer nav a { margin-right: 16px; }

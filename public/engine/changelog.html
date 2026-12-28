@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Changelog: Engine Navigation</title>
+  <link rel="icon" href="img/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main h2 { font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--text); margin: 40px 0 6px; }
+    main h3 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="app">
+    <a href="index.html"><img src="img/icon.png" alt="Engine Navigation"></a>
+    <div>
+      <h1>Changelog</h1>
+      <p>Engine Navigation</p>
+    </div>
+  </header>
+  <!-- written by ios/scripts/changelog-html.py from the engine repo's CHANGELOG.md: edit that, not this -->
+    <p>What changed, by day, newest first. Written from the commit history; there are no releases yet (the App Store version is still to come), so days stand in for versions. Format numbers refer to the data files the apps read: <code>graph/format.rs</code> (graph) and <code>poi/format.rs</code> (POIs).</p>
+  <h2>2026-12-28</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>POIs carry their address: the search lists and the POI card show "Albert Heijn, Westerstraat 79", so you know which of three you're riding to (POI format 3, which also lets an older app read newer POI files).
+  <li>Estonia, Latvia and Lithuania as one region (map only, no App Store locales): the way back from the North Cape through Finland and the Baltics.
+  <li>Adventure style for gravel: a fifth route when "Adventure bike" is on (in Saved). Scenic, but gravel roads are welcome and dirt roads count as normal roads; its unpaved km show in grey and gravel warnings aren't spoken.
+  <li>Route cards show "6 km unpaved" or "2 km gravel" in orange, so a heavy road bike can skip the sandy route before leaving.
+  <li>Iceland as a region, and the app in Icelandic (no App Store locale; spoken instructions use the phone's next language, as iPhones have no Icelandic voice).
+  <li>Czechia (Bohemia, Moravia and Silesia), Slovakia and Hungary, with Czech, Slovak and Hungarian in the app, its voice and the App Store.
+  <li>Poland in four regions, with Polish; Croatian and Slovenian in the app.
+  <li>Time-dependent road closures (<code>*:conditional</code>): a pass closed in winter, a dike closed in the rush hour, evaluated for the moment you ride.
+  <li>Supermarkets and bars as POIs (POI kinds 13 and 14), with their own search button and map icons.
+  <li>Maps update in the background over Wi-Fi only; the maps list shows when each region was last updated.
+  <li><code>ios/AppStore/README.md</code>: which App Store locale code is which language.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>The App Store descriptions mention the adventure bike support, in all 18 languages.
+  <li>Iceland's F-roads (highland roads) count as unpaved: avoided by the road profiles, warned about while riding.
+  <li>Riding POIs (fuel, rest area, motorcycle parking, ...) are drawn above the street names, so a name no longer hides them at some zoom levels.
+  <li>Region download labels stay on the map until zoom 12.
+  <li>The POI reader skips kinds it doesn't know, so older apps can read newer POI files.
+  <li>Ferries take their crossing time from the timetable (<code>duration</code> in OSM) instead of 10 km/h: Helsinki to Tallinn is 2 hours, not 8. Other regions follow when their graphs are rebuilt.
+  </ul></div>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>Long trips over a ferry pick the right regions: in the overview network a ferry often hung loose from the main roads (its port is reached by small streets), so the North Cape to Vilnius went round through Sweden, Denmark and Germany.
+  <li>Updated map files show right away, without garbling the map: an update is kept next to the old file and the map opens it as a file of its own (it takes the old one's place at the next start). Replacing a map file the map had open drew big grey triangles over the sea; waiting for a restart left new countries without roads until then.
+  <li>The coarse overview water no longer covers islands inside downloaded regions (IJburg in Amsterdam showed as water).
+  </ul></div>
+  <h2>2026-12-27</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>Spain, the UK, Ireland, Portugal and Italy, and Spanish, Portuguese and Italian.
+  <li>Andorra, San Marino and Malta in their neighbours' regions; Catalonia and the Basque Country as their own regions, and Catalan.
+  <li>Slovenia and Croatia.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>The App Store subtitle says Europe.
+  <li>Norwegian screenshots show a route with real choices.
+  </ul></div>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>Routes to dead ends that couldn't be reached.
+  <li>The region download icon is drawn as a bitmap, so it's light in dark mode.
+  </ul></div>
+  <h2>2026-12-26</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>Warnings for sharp bends, gravel, traffic lights, level crossings and speed bumps (graph format 5).
+  <li>Riding with the screen off, with a Live Activity of the next turn on the lock screen and in the Dynamic Island.
+  <li>France in seven regions; Switzerland with Liechtenstein; Austria.
+  <li>Denmark, Sweden (two regions), Norway and Finland (two regions each), with Danish, Swedish, Norwegian and Finnish.
+  <li>An overview network to find which regions a trip needs, and an overview map outside the regions on the phone.
+  <li>Regions offered for download right on the map, with their progress; regions not on the phone are greyed out.
+  <li>App Store screenshots per language, descriptions, and the bundle id <code>net.elidon.engine</code>.
+  <li><code>routes.sh</code> with all reference routes.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>Searching while riding preselects fuel stations.
+  <li>POIs have a fixed priority when they overlap.
+  </ul></div>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>Routes no longer start at a oneway's dead end.
+  <li>Jerky zoom at the start of a ride.
+  <li>Roads stay on the map when zooming out.
+  <li>The locate button always works.
+  </ul></div>
+  <h2>2026-12-25</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>The iPhone app: SwiftUI and MapLibre Native, with the router linked in through UniFFI, built and run from the command line.
+  <li>A destination flow built for gloves: big buttons, press and hold the map to pick a destination.
+  <li>Turn-by-turn guidance with spoken instructions, exit numbers and street names (graph format 4); motorway forks announced by road.
+  <li>Signs, lanes and roundabout drawings (graph format 3).
+  <li>Speed limit display; routes start on your side of the road.
+  <li>Next fuel station ahead on the route, with a needle.
+  <li>POIs as icons, with a card to call, visit the website or ride there; search buttons for coffee, food, sleep and fuel nearby (POI format 2).
+  <li>Saved places (iCloud), renaming and reordering them.
+  <li>Dutch, English, German and French.
+  <li>Dark map for dark mode, a locate button, a mute button, an app icon.
+  <li>Every region built from <code>regions.json</code> in one run; data served from Cloudflare R2.
+  <li>Routing across region borders, downloading the regions a route needs.
+  <li>The map zooms with your speed while riding.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>Riding buttons are glove-sized; the compass is hidden while riding.
+  <li>The voice is the one chosen in the accessibility settings, and music gets its volume back after every instruction.
+  </ul></div>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>Download progress despite Brotli compression from the CDN.
+  <li>The roundabout exit number is big enough to read.
+  </ul></div>
+  <h2>2026-12-24</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li><code>engine-wasm</code>: the router as WebAssembly.
+  <li>The web app: a Next.js PWA with MapLibre and the router in a web worker, deployed on Vercel.
+  <li>The graph is cached on the device.
+  <li>POIs from the vector tiles, with street names taking priority.
+  </ul></div>
+  <h2>2026-12-23</h2>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>Scripts converted to zsh.
+  <li>The first start of an iOS app removed, to begin again later.
+  </ul></div>
+  <h2>2026-11-03</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>Vector tiles with tilemaker, optimised for a motorcycle map.
+  <li>POIs in their own file (<code>pois.bin</code>).
+  <li><code>AGENTS.md</code>.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>Rust sources reorganised.
+  </ul></div>
+  <h2>2026-11-02</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>The routing engine: a hand-written OSM PBF parser, a binary graph format and an A* router with riding profiles.
+  <li>The whole Benelux as the first region.
+  <li><code>--name</code> flag for test routes.
+  </ul></div>
+  <footer>
+    <nav><a href="index.html">Engine Navigation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  </footer>
+</main>
+</body>
+</html>
