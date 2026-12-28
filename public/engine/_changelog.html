@@ -27,6 +27,11 @@
   <h2>2026-12-28</h2>
   <h3>Added</h3>
   <div class="card"><ul>
+  <li>Riding, the map tilts (3D) so you see further ahead: more at speed, less close to a turn, with you lower on the screen. A button switches between 2D and 3D, and the choice stays.
+  <li>A look-ahead button (binoculars) while riding: the next 8 km of the route flat on screen for 12 seconds, or until you tap it again.
+  <li>Ukrainian: the app, spoken directions, region names, App Store texts and screenshots (Lviv to Yaremche, the Synevyr road in the Carpathians).
+  <li>App Store screenshots for Greek, Romanian and Turkish.
+  <li>The map screen shows a small line while newer maps come in by themselves ("Updating 63%", or "Update waits for Wi-Fi").
   <li>After a ride of 50 km or more, the app asks once per version for a rating (Apple's own prompt, when the ride is over).
   <li>A press release (<code>ios/AppStore/press/</code>) and a press page on elidon.net/engine.
   <li>Places to stop on the map and behind a new search button: car parks and lay-bys outside towns (for a photo or a stretch), picnic sites, toilets and drinking water. Mountain passes on a road show their name and height ("Furkapass · 2429 m").
@@ -58,6 +63,8 @@
   </ul></div>
   <h3>Fixed</h3>
   <div class="card"><ul>
+  <li>The grey wash over regions you can download had a light rectangle near the Turkish Black Sea coast (and went missing there when zoomed in): long straight outline edges now get extra points before MapLibre tiles them.
+  <li>Downloads carry on where they stopped after the app is closed or loses its connection, instead of starting over (a <code>.part</code> file next to the map, with the version it belongs to); the temporary files of broken downloads are cleaned up. Newer maps come in overview first, so the main roads of new countries show before the regions are updated.
   <li>Long trips over a ferry pick the right regions: in the overview network a ferry often hung loose from the main roads (its port is reached by small streets), so the North Cape to Vilnius went round through Sweden, Denmark and Germany.
   <li>Updated map files show right away, without garbling the map: an update is kept next to the old file and the map opens it as a file of its own (it takes the old one's place at the next start). Replacing a map file the map had open drew big grey triangles over the sea; waiting for a restart left new countries without roads until then.
   <li>The coarse overview water no longer covers islands inside downloaded regions (IJburg in Amsterdam showed as water).
