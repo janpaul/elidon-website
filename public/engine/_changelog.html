@@ -24,9 +24,50 @@
   </header>
   <!-- written by ios/scripts/changelog-html.py from the engine repo's CHANGELOG.md: edit that, not this -->
     <p>What changed, by day, newest first. Written from the commit history; there are no releases yet (the App Store version is still to come), so days stand in for versions. Format numbers refer to the data files the apps read: <code>graph/format.rs</code> (graph) and <code>poi/format.rs</code> (POIs).</p>
+  <h2>2026-12-29</h2>
+  <h3>Added</h3>
+  <div class="card"><ul>
+  <li>The Canary Islands, as a region of their own (29 MB on the phone): Geofabrik has them under Africa, so Spain's regions left them out. Public right away, also for 1.0.0, with their main roads in the overview.
+  <li>New Zealand as two beta regions, the North Island (84 MB on the phone) and the South Island (53 MB), cut through Cook Strait.
+  <li>Australia as beta regions, one per state: New South Wales (with the ACT), Victoria, Queensland, South Australia, Western Australia, the Northern Territory and Tasmania, 19 to 156 MB on the phone. The beta overview now spans from Alaska to Australia: its ocean covers nearly the whole world, 55 MB of map instead of 37.
+  <li>British Columbia as two beta regions, South and North (cut along 52 N), the first of Canada. A new flag in <code>regions.json</code>, <code>"wild": true</code>, for Canada and Alaska: their maps leave out unnamed streams, which government data imports put there by the hundred thousand. British Columbia's map went from 502 to 200 MB, Alaska's from 160 to 122 MB. Other regions' tiles are unchanged.
+  <li>Ontario as two beta regions, South and North (cut along 46.7 N, south of it three quarters of the roads), 153 and 113 MB on the phone.
+  <li>Alberta (140 MB on the phone) and Yukon with the Northwest Territories (one region, 132 MB: the Dempster Highway runs through both, and their road network is 2 MB) as beta regions.
+  <li>Saskatchewan, Manitoba, the Maritimes (New Brunswick, Nova Scotia and Prince Edward Island in one), Newfoundland and Labrador, and Quebec in two (South and North, cut along 49.3 N) as beta regions: all of Canada.
+  <li>Nunavut as a beta region, for the map: no roads between its villages, but no hole in the map either. Wild regions also leave out lakes under 5 ha and simplify lake outlines to about 50 m, and a region can stop its tiles at a lower zoom (<code>"maxzoom"</code>, Nunavut 11): from 676 MB of tiles to 71. British Columbia South is now 68 MB of tiles, North 103, Alaska 96.
+  <li>An overview of the beta regions (the US states): their main roads, cities and state borders on the map where no region is on the phone, and their main roads for finding which states a trip needs, like Europe's overview. Its own files (<code>overview-beta-graph.bin</code>, <code>overview-beta.pmtiles</code>, 11 MB for eleven states), which only development and TestFlight builds fetch: Europe's overview, which every app downloads, stays as it is. <code>generate.sh</code> builds both; adding a state rebuilds the beta one.
+  <li>The app downloads from our own domain, <code>engine.elidon.net</code> (the same R2 bucket, through Cloudflare), instead of the rate-limited r2.dev address. Same Last-Modified and size, so nothing downloads again. App 1.0.0 keeps using r2.dev: leave that on while 1.0.0 is in use.
+  <li>Looking ahead (the binoculars) shows a ring around the button that runs out in the 12 seconds until the map follows you again.
+  <li>Arrival with the day: "tomorrow 02:10" when it isn't today, and past a riding day (8 hours) roughly how many days instead of a clock time ("~3 days"): nobody rides 24 hours on end, so arriving at 13:39 the next day meant nothing. In the route list, while riding and on the lock screen (<code>ios/Shared/Arrival.swift</code>, words from Foundation in the phone's language). The lock screen and Dynamic Island have the short forms, "~3d" and "Wed 02:10": "~3 days" didn't fit.
+  <li>A progress bar while a route is calculated: about a minute on the phone for Amsterdam to Athens. Loading the road network reports its steps (stitching the regions and preparing the router take the time, reading is quick; the bar creeps on between them), and each riding style how far its search is: the share of the straight line to the target covered or of the graph searched, whichever is further (<code>Router::progress</code>, <code>Engine.progress()</code>, <code>loadProgress()</code>). <code>ROUTE_TIMES=1 route ...</code> shows how long reading, stitching and preparing take.
+  <li>Oregon, Washington, Idaho, Nevada, Arizona, Utah, Wyoming, Montana, Colorado, New Mexico, Texas (West and East, cut along 97.5 W), Oklahoma, Kansas, Nebraska, South Dakota, North Dakota, Minnesota, Iowa, Missouri, Arkansas, Louisiana, Mississippi, Illinois, Wisconsin, Michigan, Indiana, Kentucky, Tennessee, Alabama, Georgia, South Carolina, North Carolina, Virginia, West Virginia, Florida (North and South, cut along 28.2 N), Ohio, Pennsylvania, New York (North and South, cut along 42 N), New Jersey, Delaware, Maryland (with Washington DC, a district of 20 MB inside it), Connecticut, Rhode Island, Massachusetts, Vermont, New Hampshire, Maine, Alaska (without the far Aleutians across the date line) and Hawaii as beta regions (<code>us-*</code> in regions.json, testers only), next to California. Michigan's download label sits over the Lower Peninsula, not over the lake.
+  <li>The regions on the phone are marked when zoomed out (to zoom 8): a blue edge, and the name under a check mark where available ones show their download button. California, alone in the world, was invisible before.
+  <li>Development builds with the fake GPS ride a started route by themselves, at 60 km/h, one fake fix a second: turns, voice, warnings and the map as on a real ride.
+  </ul></div>
+  <h3>Changed</h3>
+  <div class="card"><ul>
+  <li>The regions' download buttons and check marks show from zoom 3 instead of 4.5, a little smaller far out: a whole US state in view. Where they crowd, MapLibre leaves out the ones that would overlap.
+  <li>The App Store subtitle is "Offline motorcycle routes" in every language (was "Motorcycle routes in Europe"): the US states go live in 1.1, and more countries will follow.
+  </ul></div>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>The lane at a junction where OSM has lanes for left, straight on and right, but joins only two roads to the end of that way (the third arm missing or mapped elsewhere): keeping left there is the straight lane, not the left turn's. Out of the Spaarndammertunnel onto the Van Diemenstraat in Amsterdam the left lane lit up, for Pontsteiger. Only with exactly three lanes, one each, on the way that ends at the junction, and our road the straightest: the reference routes give the same lanes as before.
+  <li>About ten seconds of "Calculating routes…" without a bar before a long route (Amsterdam to Athens), the screen frozen meanwhile: finding the regions along the way put a point on every piece of the overview route, thousands of a few hundred metres, and tried each against every region's outline. Now a point every 2 km over the whole line, and the outline's box first. In the simulator the regions needed now show after 2 seconds instead of 15.
+  <li>The adventure bike switch sits above the maps in Saved: with many regions downloaded, it was at the end of a long list.
+  <li>Gates closed only at times no longer block for good. A gate tagged <code>access=no</code> + <code>access:conditional=no @ winter</code> (the North Cascades Highway in Washington) was a wall, and the road between two of them an island: Seattle to Mazama went 413 km around instead of 253 km over the pass. Now the gate's rules go on the road on both sides, and the router applies them per route like a road's own (a nature reserve gate closed from sunset to sunrise is closed at night only). Needs new graphs.
+  <li>Light rectangles over the Atlantic when zoomed far out (one zoom-3 or zoom-4 tile with every fill missing, on the phone): MapLibre leaves a tile empty when too many sources fill the same low-zoom tiles. Each zoom range now has fewer: the regions' own layers and the overview's borders start at zoom 4, the world map's sea and borders stop there. Development builds can leave out layers with <code>-drop a,b</code> (also the ones added after the style file), which narrowed it down.
+  <li>Standing in another region on the phone without a route, the app loads that region, so the search buttons list what's around you there instead of around home (nothing within 30 km).
+  <li>A trip in a place the overview network leaves out (the beta regions) asked for the region nearest to it in the overview: Iceland, for a trip in California. A coarse route that misses the trip's start or end is now dropped and the straight line decides. "Waiting for GPS…" no longer stays up while the routes are being calculated.
+  </ul></div>
   <h2>2026-12-28</h2>
   <h3>Added</h3>
   <div class="card"><ul>
+  <li>A coarse map of the whole world under everything (oceans, country borders, country names; <code>ios/scripts/world.py</code> from Natural Earth, bundled, 637 KB), and zooming out to the whole world instead of stopping at zoom 4: a region on another continent is easy to find. Borders as the Netherlands sees them: Crimea is Ukraine, Kosovo a country; Russia has no name on the map.
+  <li>App Store texts in American English (<code>en-US</code>): miles, "favorite", American keywords.
+  <li>Beta regions, for testers only: California (Northern and Southern) as the first country outside Europe. Regions marked <code>beta</code> in regions.json go to <code>regions-beta.json</code>, which only development and TestFlight builds read; App Store builds never see them. They stay out of the overview map.
+  <li>Development builds have a fake GPS position: hold the locate button to make the middle of the map your position (hold again to stop), or launch with <code>-spoof lat,lon</code>. Not compiled into TestFlight or App Store builds.
+  <li>Visiting: outside every region (a traveller, or App Review in the US) the app acts as if you stood at Amsterdam Central, says so on the map, and routes start there, so it can be tried anywhere. Inside Europe nothing changes.
+  <li><code>ios/release.zsh</code>: archives the app and uploads it to App Store Connect from the command line, with an App Store Connect API key. Version 1.0.0; the build number is the number of commits.
   <li>Riding, the map tilts (3D) so you see further ahead: more at speed, less close to a turn, with you lower on the screen. A button switches between 2D and 3D, and the choice stays.
   <li>A look-ahead button (binoculars) while riding: the next 8 km of the route flat on screen for 12 seconds, or until you tap it again.
   <li>Ukrainian: the app, spoken directions, region names, App Store texts and screenshots (Lviv to Yaremche, the Synevyr road in the Carpathians).
@@ -54,6 +95,7 @@
   </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
+  <li>The README describes the project as it is now (the iPhone app and web version in this repo, about 70 regions, POI format 3, the roadmap with live traffic for 1.1); <code>ios/AppStore/README.md</code> explains releasing.
   <li>The App Store descriptions mention the adventure bike support, in all 18 languages.
   <li>Iceland's F-roads (highland roads) count as unpaved: avoided by the road profiles, warned about while riding.
   <li>Riding POIs (fuel, rest area, motorcycle parking, ...) are drawn above the street names, so a name no longer hides them at some zoom levels.
@@ -63,6 +105,7 @@
   </ul></div>
   <h3>Fixed</h3>
   <div class="card"><ul>
+  <li>The map credits OpenStreetMap with a small "© OpenStreetMap" above the bottom buttons, always in view, linking to its copyright page. MapLibre's "i" only said "MapLibre Native iOS": it shows the attribution of the tile files, and ours had none. The tile configs now carry it too, for tiles made from now on.
   <li>The grey wash over regions you can download had a light rectangle near the Turkish Black Sea coast (and went missing there when zoomed in): long straight outline edges now get extra points before MapLibre tiles them.
   <li>Downloads carry on where they stopped after the app is closed or loses its connection, instead of starting over (a <code>.part</code> file next to the map, with the version it belongs to); the temporary files of broken downloads are cleaned up. Newer maps come in overview first, so the main roads of new countries show before the regions are updated.
   <li>Long trips over a ferry pick the right regions: in the overview network a ferry often hung loose from the main roads (its port is reached by small streets), so the North Cape to Vilnius went round through Sweden, Denmark and Germany.
