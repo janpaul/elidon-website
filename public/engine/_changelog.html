@@ -42,6 +42,7 @@
   </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
+  <li>iPhone: a fuel station counts for the stretch-without-fuel warning up to 3 km off the route (was 1 km): a detour into the next village is normal. Amsterdam to Chamonix no longer warns on any style (the longest stretch was 164 to 214 km, now 88 to 128).
   <li>iPhone: one map refresh and one download of a file at a time (two downloads of the Swiss road network at once had made the broken file); the check of a downloaded POI file no longer takes it for a road network.
   <li>iPhone: fuel stations along a route are looked for every 500 m instead of every 2 km, which missed stations by the road between two points (a stretch without fuel came out 30 km too long).
   <li>iPhone: a downloaded road network or POI file is read whole before it replaces the old one (a resumed download had mixed two versions of the Swiss road network into one file of the right size); a broken one on the phone is downloaded again when a route needs it (<code>check_file</code> in engine-ffi).
