@@ -42,6 +42,7 @@
   </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
+  <li>iPhone: fuel stations along a route are looked for every 500 m instead of every 2 km, which missed stations by the road between two points (a stretch without fuel came out 30 km too long).
   <li>iPhone: a downloaded road network or POI file is read whole before it replaces the old one (a resumed download had mixed two versions of the Swiss road network into one file of the right size); a broken one on the phone is downloaded again when a route needs it (<code>check_file</code> in engine-ffi).
   <li>iPhone: a road network that can't be loaded shows why, instead of "Preparing road network…" forever; a newer map of a region the route needs that is coming in is shown with its name and progress, and waited for; only a newer road network makes the router read them all again (new tiles or POIs don't).
   <li>README: round trips, GPX, live closures and the turn list in Usage, ferries and closures in Routing, the new files in Code layout, toilets and road distances under POIs, and the roadmap (1.1 as it stands, 1.2 CarPlay).
