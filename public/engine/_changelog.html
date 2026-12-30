@@ -35,9 +35,13 @@
   <li>GPX files. Opened with the app ("Open with" from Files, Mail or Messages; no button), a GPX file shows one purple route, "GPX route": from where you are to its start and along it, with bends, fuel gaps and sunset as any route. The engine lays the file on the road network (<code>src/routing/router/follow.rs</code>): of a track, the junctions it rides through become stops about every kilometer, and the legs between them stay on it (roads away from the track cost 5 times as much; a stop on a side street, ridden in and out, is cut out again); a file with only a few waypoints is routed between them in the touring style. Off the track while riding, the reroute joins it again at its nearest point ahead (within 30 km), not where you left it. A followed copy of a 97.7 km twisty route came out at 97.9 km. The other way, a share button on the routes screen sends the routes as one GPX file, one track per style. <code>route --gpx FILE</code> does the same on the command line; development builds take <code>-gpx FILE</code> (with <code>-ride track</code>).
   <li>A refresh button on the routes screen of a round trip: other loops of the same length from here, when these don't appeal.
   <li>Styles that ride (nearly) the same roads share one card and one line on the routes screen ("Touring · Twisty · Adventure", a colour bar each): on a short trip every style often finds the same way, and five identical cards are no choice to make with gloves on. The engine marks them (<code>RouteResult.same_as</code>, 90% of each route on the other).
+  <li>A progress bar while a GPX file is laid on the road network: how far along the track it is (Amsterdam to Zermatt takes seconds on a phone).
+  <li>The live closures in regions on the phone that aren't loaded now (the router loads only what a route needs) show too, drawn as the feed draws them; on the loaded network they're drawn on our own roads as before. None in regions not on the phone: there the map has no detail to show them on.
+  <li>App Store texts for English (Canada), English (Australia) and French (Canada), and screenshots for them and for English (U.S.), each in its own country: British Columbia, Victoria, Quebec, and North Carolina and Tennessee in miles. Scenes south of the equator needed a space before their coordinates: a launch argument starting with "-" is read as an option of its own.
   </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
+  <li>The App Store descriptions (all 26 locales) get a section on closed roads and GPX, the new features of 1.1.
   <li>The App Store descriptions (all 23 languages) tell about the round trips, the warning for long stretches without fuel (with your own range) and the sunset during the ride.
   </ul></div>
   <h3>Fixed</h3>
