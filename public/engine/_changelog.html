@@ -27,6 +27,8 @@
   <h2>2026-12-30</h2>
   <h3>Added</h3>
   <div class="card"><ul>
+  <li>Regions (beta): the Dutch Caribbean as two, the ABC Islands (Aruba, Curaçao, Bonaire; "Benedenwindse Eilanden" in Dutch) and Sint Maarten, Saba and Sint Eustatius ("Bovenwindse Eilanden"), from openstreetmap.fr's extracts. download.sh keeps the newest version of each object when it merges parts before cutting (<code>osmium time-filter</code>): extracts made at different times held two versions of a relation, which osmium extract refused.
+  <li>App Store descriptions: the Dutch Caribbean in the list of countries.
   <li>iPhone: a route card shows toll road (a banknote and how far; only the icon for a toll booth alone, like a tunnel) and ferries (a boat and how many). Ferries don't count as toll, nor do their queueing lanes and the ticket booth on the way to the boat (toll within 1.5 km of a ferry). From engine-ffi's <code>RouteResult.toll_m</code> and <code>ferries</code>.
   <li>iPhone: the last five destinations and round trips on the search screen, until you type: one tap, no keyboard. On this phone only. Each says when you rode it ("Ridden · Yesterday 14:22", from the start of navigation), or when you planned it, if you never rode it. Swipe one left to remove it, or Clear them all.
   <li>The search lists (fuel, café, a bed...) show the distance by road, and in that order, where the road network is loaded: one search from your position to all of them (Router::road_distances, a few milliseconds). A fuel station 500 m away as the crow flies in Zaandam is 6.8 km by road, on the far side of a dual carriageway. Places not reached within 40 km by road are left out. Riding, the list still shows what lies ahead on the route.
