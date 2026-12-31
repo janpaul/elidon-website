@@ -25,6 +25,13 @@
   <!-- written by ios/scripts/changelog-html.py from the engine repo's CHANGELOG.md: edit that, not this -->
     <p>What changed, by day, newest first. Written from the commit history; there are no releases yet (the App Store version is still to come), so days stand in for versions. Format numbers refer to the data files the apps read: <code>graph/format.rs</code> (graph) and <code>poi/format.rs</code> (POIs).</p>
   <h2>2026-12-31</h2>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>iPhone: the fuel button while riding seemed to do nothing. It does make the fuel station a stop on the way, but the riding card kept its finish flag, so it looked like the button just vanished, and the stop couldn't be undone. The card now shows a fuel pump (a pin for a place picked as a stop) and, in the fuel button's place, a flag button skips the stop and rides straight on to the destination.
+  <li>iPhone: a broken road network of the home region made every start end in an error, for good. It's now downloaded again at the start (over mobile data too) and read once more.
+  <li>iPhone: a broken road network or POI file found when a route needs it is fetched again right away, over mobile data too (it waited for Wi-Fi like an update), and the update leaves it alone meanwhile. Two downloads of one file no longer fail the second: it waits for the first, and skips the download when that brought the server's file.
+  <li>Checking a downloaded road network or POI file no longer reads it whole (as much memory again as the file, next to the loaded road networks): <code>format::check</code> reads the header and the names at the end, and compares the length. Map files (pmtiles) are checked too now, by their header.
+  </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
   <li>README: the roadmap brought up to date (1.0.1, 1.1, 1.2).
