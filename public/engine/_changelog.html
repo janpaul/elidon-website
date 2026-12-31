@@ -34,6 +34,7 @@
   </ul></div>
   <h3>Changed</h3>
   <div class="card"><ul>
+  <li>App Store texts: "pay once, everything included, no subscription" up front, in the promotional text and the description's first lines, in every language.
   <li>README: the roadmap brought up to date (1.0.1, 1.1, 1.2).
   <li>iPhone: one button on the home screen, Search. The settings moved to the search screen's top corner (a gear, pushed onto its sheet): set once, the defaults do for most riders.
   </ul></div>
@@ -129,6 +130,20 @@
   <li>Light rectangles over the Atlantic when zoomed far out (one zoom-3 or zoom-4 tile with every fill missing, on the phone): MapLibre leaves a tile empty when too many sources fill the same low-zoom tiles. Each zoom range now has fewer: the regions' own layers and the overview's borders start at zoom 4, the world map's sea and borders stop there. Development builds can leave out layers with <code>-drop a,b</code> (also the ones added after the style file), which narrowed it down.
   <li>Standing in another region on the phone without a route, the app loads that region, so the search buttons list what's around you there instead of around home (nothing within 30 km).
   <li>A trip in a place the overview network leaves out (the beta regions) asked for the region nearest to it in the overview: Iceland, for a trip in California. A coarse route that misses the trip's start or end is now dropped and the straight line decides. "Waiting for GPS…" no longer stays up while the routes are being calculated.
+  </ul></div>
+  <h2>2026-12-29 (1.0.1)</h2>
+  <h3>Fixed</h3>
+  <div class="card"><ul>
+  <li>The fuel button while riding seemed to do nothing: it makes the fuel station a stop, but the riding card kept its finish flag and the stop couldn't be undone. The card now shows a fuel pump, and a flag button in the fuel button's place skips the stop.
+  <li>A broken road network of the home region made every start end in an error, for good: now downloaded again at the start and read once more.
+  <li>A broken file found when a route needs it is fetched again right away, over mobile data too, and the update leaves it alone meanwhile; a second download of one file waits for the first instead of failing.
+  <li>Downloads are checked by header and length (<code>format::check</code>), not by reading the whole file (as much memory again as the file); map files are checked too.
+  <li>Stop ends every Live Activity of a ride, and the app ends any left over when it starts: one from a ride the app didn't finish kept showing "turn around in 30 m" in the Dynamic Island after Stop.
+  <li>A road network that came in broken (two versions mixed into one file of the right size, when two downloads of it ran at once) left a route on "Preparing road network…" forever. Now: one refresh and one download of a file at a time; a downloaded road network or POI file is read whole before it replaces the old one (<code>check_file</code> in engine-ffi); a broken one on the phone is downloaded again when a route needs it; and an error that remains is shown.
+  <li>A route waits for a newer map of a region it needs that is coming in, shown with the region's name and how far; only a newer road network makes the router read all regions again (new tiles or POIs don't).
+  <li>The roundabout in the turn card is drawn clockwise where they ride on the left (the UK, Ireland, Malta, Cyprus); it was always counterclockwise. The app tells from the exits, in riding order: no list of countries.
+  <li>Standing in another region on the phone without a route, the app loads that region, so the search buttons list what's around you there instead of around home (nothing within 30 km).
+  <li>"Waiting for GPS…" no longer stays up while the routes are calculated.
   </ul></div>
   <h2>2026-12-28</h2>
   <h3>Added</h3>
